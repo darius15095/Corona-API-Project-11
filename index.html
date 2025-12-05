@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corona API Project</title>
+
+    <link rel="stylesheet" href="./bootstrap.css">
+    <link rel="stylesheet" href="./Style.css">
+
+</head>
+
+<body>
+
+    <div class="wrapper">
+        <div class="card-box">
+            <h1 class="title">Corona Cases</h1>
+
+            <div class="input-group-box">
+                <input type="text" id="sName" placeholder="Enter state name">
+                <button id="btn" class="btn">Search</button>
+            </div>
+
+            <div class="result">
+                <div class="box">
+                    <h4>Total Case</h4>
+                    <p id="confirmed"></p>
+                </div>
+                <div class="box">
+                    <h4>Deaths</h4>
+                    <p id="deaths"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("btn").addEventListener("click", async () => {
+            let stName = document.getElementById("sName").value;
+
+            const CORONA_URL = "https://api.rootnet.in/covid19-in/stats/latest";
+
+            const res = await fetch(CORONA_URL);
+            const data = await res.json();
+
+            const states = data.data.regional;
+
+            let stateData = states.find(item => item.loc.toLowerCase() === stName.toLowerCase());
+
+            if (!stateData) {
+                alert("Please enter correct Name");
+                return;
+            }
+
+            document.getElementById("confirmed").innerHTML =
+                `${stateData.totalConfirmed}`;
+
+            document.getElementById("deaths").innerHTML =
+                ` ${stateData.deaths}`;
+        });
+    </script>
+
+</body>
+
+</html>
